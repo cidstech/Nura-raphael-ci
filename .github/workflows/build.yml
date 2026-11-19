@@ -11,7 +11,7 @@ on:
       ui:
         description: "桌面环境"
         required: false
-        default: "phosh"
+        default: "gnome-mobile"
         type: choice
         options:
           - phosh
@@ -38,12 +38,12 @@ on:
       locale:
         description: "系统语言"
         required: false
-        default: "zh_CN.UTF-8"
+        default: "en_US.UTF-8"
         type: string
       timezone:
         description: "时区"
         required: false
-        default: "Asia/Shanghai"
+        default: "Etc/UTC"
         type: string
       use_tuna_mirror:
         description: "使用清华镜像源"
@@ -58,7 +58,7 @@ on:
       user_name:
         description: "登录用户名"
         required: false
-        default: "user"
+        default: "raphael"
         type: string
       user_password:
         description: "登录密码"
@@ -110,12 +110,12 @@ jobs:
         run: |
           set -euo pipefail
           version="${IN_VERSION:-7.3}"
-          ui="${IN_UI:-phosh}"
-          locale="${IN_LOCALE:-zh_CN.UTF-8}"
-          tz="${IN_TZ:-Asia/Shanghai}"
+          ui="${IN_UI:-gnome-mobile}"
+          locale="${IN_LOCALE:-en_US.UTF-8}"
+          tz="${IN_TZ:-Etc/UTC}"
           tuna="${IN_TUNA:-true}"
           extra="${IN_EXTRA:-none}"
-          username="${IN_USERNAME:-user}"
+          username="${IN_USERNAME:-raphael}"
           password="${IN_PASSWORD:-1234}"
           publish="${IN_PUBLISH:-true}"
           stamp="$(date -u +%Y%m%d-%H%M%S)"
